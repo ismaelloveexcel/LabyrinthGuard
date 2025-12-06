@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guard's Labyrinth: Jungle Escape</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <!-- Main Menu -->
+        <div id="mainMenu" class="screen active">
+            <div class="menu-header">
+                <h1>🎭 GUARD'S LABYRINTH</h1>
+                <h2>The Jungle Escape</h2>
+            </div>
+            <div class="menu-buttons">
+                <button class="btn-primary" onclick="showCharacterSelect()">🎮 START GAME</button>
+                <button class="btn-secondary" onclick="showStore()">🏪 STORE</button>
+                <button class="btn-secondary" onclick="showProfile()">👤 PROFILE</button>
+            </div>
+            <div class="fragments-display">
+                <span class="fragment-icon">💎</span>
+                <span id="fragmentCount">0</span> Fragments
+            </div>
+        </div>
+
+        <!-- Character Selection -->
+        <div id="characterSelect" class="screen">
+            <div class="screen-header">
+                <h2>Choose Your Contestant</h2>
+                <button class="btn-back" onclick="showMainMenu()">← Back</button>
+            </div>
+            <div class="character-grid">
+                <div class="character-card" data-character="456" onclick="selectCharacter('456')">
+                    <div class="character-avatar">456</div>
+                    <h3>Player 456</h3>
+                </div>
+                <div class="character-card" data-character="067" onclick="selectCharacter('067')">
+                    <div class="character-avatar">067</div>
+                    <h3>Player 067</h3>
+                </div>
+                <div class="character-card" data-character="001" onclick="selectCharacter('001')">
+                    <div class="character-avatar">001</div>
+                    <h3>Player 001</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Board -->
+        <div id="gameBoard" class="screen">
+            <div class="game-header">
+                <div class="game-stats">
+                    <span>Position: <span id="playerPosition">1</span>/30</span>
+                    <span>Fragments: <span id="gameFragments">0</span></span>
+                </div>
+                <button class="btn-menu" onclick="pauseGame()">⏸️</button>
+            </div>
+            <div class="board-container">
+                <canvas id="gameCanvas" width="400" height="300"></canvas>
+            </div>
+            <div class="game-controls">
+                <div class="dice-container">
+                    <div id="diceResult" class="dice">🎲</div>
+                    <button id="rollDice" class="btn-primary" onclick="rollDice()">Roll Dice</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Challenge Modal -->
+        <div id="challengeModal" class="modal">
+            <div class="modal-content">
+                <div class="challenge-header">
+                    <div id="guardType" class="guard-symbol">●</div>
+                    <h3>Pink Guard Challenge!</h3>
+                    <div id="timer" class="timer">10</div>
+                </div>
+                <div id="questionText" class="question"></div>
+                <div class="answer-options" id="answerOptions"></div>
+            </div>
+        </div>
+
+        <!-- Store -->
+        <div id="store" class="screen">
+            <div class="screen-header">
+                <h2>Fragment Store</h2>
+                <button class="btn-back" onclick="showMainMenu()">← Back</button>
+            </div>
+            <div id="storeItems" class="store-grid"></div>
+        </div>
+
+        <!-- Profile -->
+        <div id="profile" class="screen">
+            <div class="screen-header">
+                <h2>Player Profile</h2>
+                <button class="btn-back" onclick="showMainMenu()">← Back</button>
+            </div>
+            <div class="profile-stats">
+                <div class="stat-card">
+                    <h3>Games Won</h3>
+                    <p id="gamesWon">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Fragments</h3>
+                    <p id="totalFragments">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Victory Screen -->
+        <div id="victoryScreen" class="modal">
+            <div class="modal-content">
+                <h2>🎉 FREEDOM ACHIEVED! 🎉</h2>
+                <p>Fragments Earned: <span id="victoryFragments">0</span></p>
+                <button class="btn-primary" onclick="returnToMenu()">Continue</button>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameOverScreen" class="modal">
+            <div class="modal-content">
+                <h2>💀 ELIMINATED 💀</h2>
+                <p>Position: <span id="finalPosition">0</span>/30</p>
+                <button class="btn-primary" onclick="returnToMenu()">Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
